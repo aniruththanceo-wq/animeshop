@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reviews — ShopWave</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+<div class="container header-inner">
+<a href="index.html" class="logo">ShopWave</a>
+<nav class="main-nav">
+<a href="index.html">Home</a>
+<a href="products.html">Products</a>
+<a href="contact.html">Contact Us</a>
+<a href="about.html">About Us</a>
+</nav>
+</div>
+</header>
+<main class="container reveal">
+<h1>Customer Reviews</h1><div class="review-form card"><h3>Leave a review</h3><form id="reviewForm"><label for="rname2">Name</label><input id="rname2" required><label for="rrating">Rating</label><select id="rrating"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select><label for="rcomment">Comment</label><textarea id="rcomment" rows="4" required></textarea><button class="btn gradient" type="submit">Submit Review</button></form></div><section id="reviewsList" class="reviews-grid"></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-inner">
+<p>© <span id="year7"></span> ShopWave</p>
+</div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

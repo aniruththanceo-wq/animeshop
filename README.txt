@@ -1,0 +1,1 @@
+Open index.html in your browser. Images are local in /images.

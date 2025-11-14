@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Register — ShopWave</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+<div class="container header-inner">
+<a href="index.html" class="logo">ShopWave</a>
+<nav class="main-nav">
+<a href="index.html">Home</a>
+<a href="products.html">Products</a>
+<a href="contact.html">Contact Us</a>
+<a href="about.html">About Us</a>
+</nav>
+</div>
+</header>
+<main class="container reveal">
+<div class="auth-card"><h2>Create an account</h2><form id="registerForm" novalidate><label for="rname">Full name</label><input id="rname" type="text" required><small class="error" id="rnameError"></small><label for="remail">Email</label><input id="remail" type="email" required><small class="error" id="remailError"></small><label for="rmobile">Mobile Number</label><input id="rmobile" type="tel" placeholder="10 digits" required><small class="error" id="rmobileError"></small><label for="rpassword">Password</label><input id="rpassword" type="password" required><small class="error" id="rpasswordError"></small><label for="rconfirm">Confirm Password</label><input id="rconfirm" type="password" required><small class="error" id="rconfirmError"></small><button type="submit" class="btn gradient">Register</button></form></div>
+</main>
+<footer class="site-footer">
+<div class="container footer-inner">
+<p>© <span id="year4"></span> ShopWave</p>
+</div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

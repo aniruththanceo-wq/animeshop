@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Report — ShopWave</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+<div class="container header-inner">
+<a href="index.html" class="logo">ShopWave</a>
+<nav class="main-nav">
+<a href="index.html">Home</a>
+<a href="products.html">Products</a>
+<a href="contact.html">Contact Us</a>
+<a href="about.html">About Us</a>
+</nav>
+</div>
+</header>
+<main class="container reveal">
+<h1>Report an issue</h1><form id="reportForm" class="card"><label for="rtype">Issue Type</label><select id="rtype"><option value="payment">Payment problem</option><option value="product">Product damaged</option><option value="delivery">Delivery delay</option><option value="other">Other</option></select><label for="rdesc">Describe the issue</label><textarea id="rdesc" rows="5" required></textarea><button class="btn gradient" type="submit">Submit Report</button></form>
+</main>
+<footer class="site-footer">
+<div class="container footer-inner">
+<p>© <span id="year9"></span> ShopWave</p>
+</div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

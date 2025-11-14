@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopWave — Anime Products</title>
+<link rel="stylesheet" href="style.css">
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(135deg, #1a1a1a, #2e2e2e);
+        color: #fff;
+    }
+
+    h1 {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 42px;
+        letter-spacing: 2px;
+        color: #ffcc00;
+        text-shadow: 0 0 12px #ffcc00;
+    }
+
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        padding: 30px;
+        max-width: 1400px;
+        margin: auto;
+    }
+
+    .box {
+        background: #222;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
+        transition: transform 0.3s, box-shadow 0.3s;
+        cursor: pointer;
+        position: relative;
+    }
+
+    .box:hover {
+        transform: scale(1.08);
+        box-shadow: 0 0 30px #ffcc00;
+    }
+
+    .box img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        border-bottom: 3px solid #ffcc00;
+        transition: transform 0.3s;
+    }
+
+    .box img:hover {
+        transform: scale(1.05);
+    }
+
+    .name {
+        text-align: center;
+        font-size: 20px;
+        font-weight: bold;
+        color: #ffd700;
+        padding: 10px 0;
+    }
+
+    .add-wishlist {
+        display: block;
+        margin: 0 auto 15px auto;
+        padding: 8px 20px;
+        background: #ffcc00;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .add-wishlist:hover {
+        background: #ffd633;
+        transform: scale(1.05);
+    }
+
+    @media screen and (max-width: 600px) {
+        h1 {
+            font-size: 32px;
+        }
+        .box img {
+            height: 220px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<h1>Anime Product Gallery</h1>
+
+<div class="gallery">
+
+    <div class="box">
+        <img src="kaiju1.jpg" alt="Kaiju No. 8">
+        <div class="name">Kaiju No. 8</div>
+        <button class="add-wishlist" data-name="Kaiju No. 8" data-image="kaiju1.jpg">Add to Wishlist</button>
+    </div>
+
+    <div class="box">
+        <img src="tbhx1.png" alt="TBHX">
+        <div class="name">TBHX</div>
+        <button class="add-wishlist" data-name="TBHX" data-image="tbhx1.jpg">Add to Wishlist</button>
+    </div>
+
+    <div class="box">
+        <img src="bleach1.jpg" alt="Bleach">
+        <div class="name">Bleach</div>
+        <button class="add-wishlist" data-name="Bleach" data-image="bleach1.jpg">Add to Wishlist</button>
+    </div>
+
+    <div class="box">
+        <img src="blackclover1.jpg" alt="Black Clover">
+        <div class="name">Black Clover</div>
+        <button class="add-wishlist" data-name="Black Clover" data-image="blackclover1.jpg">Add to Wishlist</button>
+    </div>
+
+    <div class="box">
+        <img src="chainsaw1.JPEG" alt="Chainsaw Man">
+        <div class="name">Chainsaw Man</div>
+        <button class="add-wishlist" data-name="Chainsaw Man" data-image="chainsaw1.JPEG">Add to Wishlist</button>
+    </div>
+
+    <div class="box">
+        <img src="demon1.jpg" alt="Demon Slayer">
+        <div class="name">Demon Slayer</div>
+        <button class="add-wishlist" data-name="Demon Slayer" data-image="demon1.jpg">Add to Wishlist</button>
+    </div>
+
+    <div class="box">
+        <img src="onepiece1.jpg" alt="One Piece">
+        <div class="name">One Piece</div>
+        <button class="add-wishlist" data-name="One Piece" data-image="onepiece1.jpg">Add to Wishlist</button>
+    </div>
+
+    <div class="box">
+        <img src="naruto1.png" alt="Naruto">
+        <div class="name">Naruto</div>
+        <button class="add-wishlist" data-name="Naruto" data-image="naruto1.png">Add to Wishlist</button>
+    </div>
+
+    <div class="box">
+        <img src="boruto1.jpg" alt="Boruto">
+        <div class="name">Boruto</div>
+        <button class="add-wishlist" data-name="Boruto" data-image="boruto1.jpg">Add to Wishlist</button>
+    </div>
+
+    <div class="box">
+        <img src="mha1.jpg" alt="My Hero Academia">
+        <div class="name">My Hero Academia</div>
+        <button class="add-wishlist" data-name="My Hero Academia" data-image="mha1.jpg">Add to Wishlist</button>
+    </div>
+
+</div>
+
+<script>
+    // Wishlist functionality
+    const wishlistButtons = document.querySelectorAll('.add-wishlist');
+
+    wishlistButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const name = btn.dataset.name;
+            const image = btn.dataset.image;
+
+            // Get current wishlist from localStorage
+            let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+
+            // Add if not already added
+            if (!wishlist.some(item => item.name === name)) {
+                wishlist.push({name, image});
+                localStorage.setItem('wishlist', JSON.stringify(wishlist));
+                alert(`${name} added to your wishlist!`);
+            } else {
+                alert(`${name} is already in your wishlist.`);
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
